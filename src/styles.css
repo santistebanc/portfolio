@@ -1528,3 +1528,82 @@ section[id] {
     background: none;
   }
 }
+
+/* Project explainers */
+.explainer {
+  max-width: 1050px;
+  padding-block: var(--s7) var(--section-pad);
+}
+
+.explainer h1 {
+  margin-block: var(--s4) var(--s2);
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.explainer-purpose {
+  max-width: 58ch;
+  color: var(--ink-2);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.explainer section {
+  display: grid;
+  gap: var(--s3);
+  margin-block-start: var(--s6);
+  padding-block-start: var(--s4);
+  border-block-start: 1px solid var(--rule);
+}
+
+.explainer section > :is(ol, ul):not(.explainer-flow) {
+  padding-inline-start: 1.5em;
+}
+
+.explainer section > ol:not(.explainer-flow) { list-style: decimal; }
+.explainer section > ul { list-style: disc; }
+
+.explainer .text-link {
+  justify-self: start;
+}
+
+.explainer-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s2);
+  padding: 0;
+  list-style: decimal inside;
+}
+
+.explainer-flow li {
+  padding: var(--s3);
+  background: var(--paper-2);
+  border-block-start: 3px solid var(--signal);
+}
+
+.explainer-tools {
+  display: grid;
+  gap: var(--s2);
+}
+
+.explainer-tools dt {
+  font-weight: 700;
+}
+
+.explainer-tools dd,
+.explainer-flow p {
+  color: var(--ink-2);
+}
+
+.explainer-feature .shot,
+.explainer-feature video {
+  margin-block-start: var(--s3);
+}
+
+.explainer-feature img,
+.explainer-feature video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
