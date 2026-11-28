@@ -67,7 +67,7 @@ export function Contact() {
   )
 }
 
-export function Footer() {
+export function Footer({ backTo = "#hero" }: { backTo?: string } = {}) {
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
@@ -80,7 +80,7 @@ export function Footer() {
             <a href={`mailto:${person.email}`}>Email</a>
           </li>
           <li>
-            <a href="#hero">Back to top</a>
+            <a href={backTo}>Back to top</a>
           </li>
         </ul>
       </div>

@@ -65,7 +65,7 @@ export function ProjectExplainer({ slug }: { slug: string }) {
           </>
         )}
       </main>
-      <Footer />
+      <Footer backTo="#project-title" />
     </>
   )
 }

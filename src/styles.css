@@ -1561,6 +1561,9 @@ section[id] {
   padding-inline-start: 1.5em;
 }
 
+.explainer section > ol:not(.explainer-flow) { list-style: decimal; }
+.explainer section > ul { list-style: disc; }
+
 .explainer .text-link {
   justify-self: start;
 }
@@ -1570,7 +1573,7 @@ section[id] {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: var(--s2);
   padding: 0;
-  list-style-position: inside;
+  list-style: decimal inside;
 }
 
 .explainer-flow li {
