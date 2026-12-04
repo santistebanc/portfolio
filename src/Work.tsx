@@ -1,15 +1,9 @@
 import { featuredProject, otherProjects, projects } from './content'
-import { explainerHref } from './data/explainers'
 import { Arrow, ExternalLink, SectionHead, Shot, TechList } from './ui'
 
 /** Source data uses ASCII "->" in link labels; the redesign draws its own arrow. */
 const cleanLabel = (label: string | undefined, fallback: string) =>
   (label ?? fallback).replace(/\s*->\s*$/, '').trim() || fallback
-
-function ExplainerLink({ slug, title }: { slug: string; title: string }) {
-  const href = explainerHref(slug)
-  return href ? <a className="text-link" href={href}>Project explainer<span className="sr-only"> for {title}</span></a> : null
-}
 
 export function Work() {
   return (
@@ -34,7 +28,6 @@ export function Work() {
             <p className="featured-desc">{featuredProject.description}</p>
             <TechList items={featuredProject.tech} label={`${featuredProject.title} stack`} />
             <div className="link-row">
-              <ExplainerLink slug="flyscan" title={featuredProject.title} />
               <ExternalLink href={featuredProject.liveUrl} className="btn btn-primary">
                 Live app <Arrow />
               </ExternalLink>
@@ -61,7 +54,6 @@ export function Work() {
                 <p className="project-desc">{p.description}</p>
                 <TechList items={p.tech} label={`${p.title} stack`} />
                 <div className="link-row link-row--text">
-                  <ExplainerLink slug={p.id} title={p.title} />
                   {p.liveUrl ? (
                     <ExternalLink href={p.liveUrl}>
                       {cleanLabel(p.liveLabel, 'Live')} <Arrow />
@@ -98,7 +90,6 @@ export function Work() {
                   <td className="tt-desc" role="cell">{p.description}</td>
                   <td className="tt-stack" role="cell">{p.tech.join(' / ')}</td>
                   <td className="tt-links" role="cell">
-                    <ExplainerLink slug={p.id} title={p.title} />
                     {p.liveUrl ? (
                       <ExternalLink href={p.liveUrl}>
                         {cleanLabel(p.liveLabel, 'Live')}

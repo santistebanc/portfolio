@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises';
 // Exercise only the built public site, on an ephemeral loopback server.
 import assert from 'node:assert/strict';
 import { preview } from 'vite';
@@ -43,19 +42,6 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.dataset.motion), 'off');
   await page.keyboard.press('Escape');
   assert.equal(await page.getByRole('dialog', { name: 'Tweaks' }).count(), 0);
-  const explainerLink = page.getByRole('link', { name: /Project explainer for Flyscan/ });
-  const explainerPath = await explainerLink.getAttribute('href');
-  const entry = await readFile(new URL('../dist' + explainerPath + 'index.html', import.meta.url), 'utf8');
-  assert.match(entry, /<title>Flyscan \| Carlos Santisteban<\/title>/);
-  await explainerLink.click();
-  await page.getByRole('heading', { level: 1, name: 'Flyscan' }).waitFor();
-  await page.reload();
-  for (const title of ['How it works', 'Features', 'How to use it', 'Roadmap']) {
-    await page.getByRole('heading', { level: 2, name: title }).waitFor();
-  }
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
-  await page.getByRole('link', { name: /Selected work/ }).click();
-  await page.getByRole('heading', { name: 'Selected work' }).waitFor();
   assert.deepEqual(exceptions, []);
   console.log('Public UI passed: design 5; four widths; day/night themes; only the English CV; local assets; preferences; no runtime exceptions.');
 } finally {
